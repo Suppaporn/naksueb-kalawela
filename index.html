@@ -45,7 +45,7 @@
       justify-content: flex-start;
       gap: clamp(12px, 2vh, 22px);
       padding: clamp(24px, 5vh, 52px) 20px 32px;
-      background-image: linear-gradient(90deg, rgba(12,45,34,.12) 0%, rgba(15,48,36,.05) 43%, rgba(13,39,31,.35) 100%), url("login-background.png");
+      background-image: linear-gradient(90deg, rgba(12,45,34,.12) 0%, rgba(15,48,36,.05) 43%, rgba(13,39,31,.35) 100%), url("login-background.jpg");
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
@@ -149,11 +149,13 @@
       min-height: 100vh;
       padding: clamp(22px, 4vw, 54px);
       color: #fff8e9;
-      background: linear-gradient(100deg, rgba(14,47,36,.72), rgba(18,48,36,.58)), url("login-background.png") center / cover fixed;
+      background: linear-gradient(100deg, rgba(14,47,36,.72), rgba(18,48,36,.58)), url("login-background.jpg") center / cover fixed;
     }
-    #student-view { background: linear-gradient(100deg, rgba(14,47,36,.28), rgba(18,48,36,.2)), url("login-background.png") center / cover fixed; }
+    #student-view { background: linear-gradient(100deg, rgba(14,47,36,.28), rgba(18,48,36,.2)), url("login-background.jpg") center / cover fixed; }
     .view-content { width: min(1120px, 100%); margin: 0 auto; }
     .view-topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:28px; }
+    .student-topbar { align-items:flex-start; }
+    .student-tools { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:9px; }
     .view-logo { color:#ffe3a3; font-size:clamp(26px,4vw,38px); font-weight:900; text-shadow:0 3px 9px rgba(0,0,0,.45); }
     .view-heading { margin:0; color:#fff3d3; font-size:clamp(30px,4vw,44px); text-shadow:0 3px 10px rgba(0,0,0,.4); }
     .view-subheading { margin:7px 0 0; color:#f6e5c0; }
@@ -178,6 +180,10 @@
       font:inherit; font-weight:800; transition:transform .12s, filter .12s;
     }
     .light-button { color:#49351f; background:#fff5df; }
+    .student-tools .light-button { color:#fffdf4; box-shadow:0 3px 0 rgba(15,35,30,.32); }
+    .student-tools #open-play-guide { background:#245f46; border-color:#a4d0aa; }
+    .student-tools #open-credits { background:#285a83; border-color:#abc7db; }
+    .student-tools .logout-button { background:#894336; border-color:#e1ab8e; }
     .action-button,.map-button { color:#fff9e9; background:linear-gradient(#bd782d,#98551e); box-shadow:0 4px 0 #764018; }
     .action-button:disabled { opacity:.6; filter:grayscale(.45); cursor:not-allowed; transform:none; }
     .back-button { color:#49351f; background:#fff5df; }
@@ -225,7 +231,7 @@
     .maps-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; }
     .map-card { overflow:hidden; padding:0; border:2px solid #e4c988; border-radius:24px; transition:transform .16s,box-shadow .16s; }
     .map-card:not(.locked):hover { transform:translateY(-5px); box-shadow:0 22px 42px rgba(12,31,25,.38); }
-    .map-art { position:relative; height:clamp(220px,25vw,300px); display:flex; align-items:flex-start; justify-content:flex-start; overflow:hidden; background-color:#6b8850; background-image:url("map-illustrations.png"); background-repeat:no-repeat; background-size:200% auto; background-position:left center; }
+    .map-art { position:relative; height:clamp(220px,25vw,300px); display:flex; align-items:flex-start; justify-content:flex-start; overflow:hidden; background-color:#6b8850; background-image:url("map-illustrations.jpg"); background-repeat:no-repeat; background-size:200% auto; background-position:left center; }
     .map-art::before { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(16,39,30,.35),transparent 32%,transparent 70%,rgba(16,39,30,.22)); }
     .map-card.history .map-art { background-position:right center; }
     .prehistory-summary-figure { margin:0 0 16px; }
@@ -240,12 +246,19 @@
     .prehistory-summary-footer { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:14px; border:1px solid #e6d5b4; border-radius:14px; background:#f7efdf; }
     .prehistory-summary-footer p { margin:0; color:#64533d; font-size:13px; line-height:1.55; }
     .map-card.locked .map-art { filter:grayscale(.35); }
-    .map-art .map-ribbon { position:absolute; z-index:2; top:16px; left:16px; padding:7px 13px; border:1px solid #f0d28c; border-radius:999px; color:#fff4d3; background:rgba(73,48,25,.86); box-shadow:0 4px 10px rgba(0,0,0,.25); font-size:14px; font-weight:800; }
-    .map-card.locked .map-art::after { content:"⛓️"; position:absolute; z-index:2; left:50%; top:50%; transform:translate(-50%,-50%) rotate(-12deg); padding:14px 20px; border:2px solid rgba(255,255,255,.7); border-radius:18px; color:#f7f3e8; background:rgba(60,64,62,.7); box-shadow:0 7px 16px rgba(0,0,0,.28); font-size:48px; }
+    .map-art .map-ribbon { position:absolute; z-index:4; top:16px; left:16px; padding:7px 13px; border:1px solid #f0d28c; border-radius:999px; color:#fff4d3; background:rgba(73,48,25,.86); box-shadow:0 4px 10px rgba(0,0,0,.25); font-size:14px; font-weight:800; }
+    .map-lock-cover { position:absolute; z-index:2; inset:0; overflow:hidden; background:rgba(18,26,25,.5); }
+    .map-card:not(.locked) .map-lock-cover { display:none; }
+    .map-lock-chain { position:absolute; top:50%; left:50%; width:165%; height:42px; transform:translate(-50%,-50%) rotate(30deg); background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='58' height='38' viewBox='0 0 58 38'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Crect x='-5' y='9' width='40' height='20' rx='10' stroke='%23343b3c' stroke-width='9'/%3E%3Crect x='-5' y='9' width='40' height='20' rx='10' stroke='%23cbd2d1' stroke-width='6'/%3E%3Crect x='24' y='9' width='40' height='20' rx='10' stroke='%23343b3c' stroke-width='9'/%3E%3Crect x='24' y='9' width='40' height='20' rx='10' stroke='%23edf0e8' stroke-width='6'/%3E%3C/g%3E%3C/svg%3E"); background-repeat:repeat-x; background-position:center; background-size:58px 38px; filter:drop-shadow(0 5px 5px rgba(0,0,0,.75)); }
+    .map-lock-chain.cross { transform:translate(-50%,-50%) rotate(-30deg); }
+    .map-lock-badge { position:absolute; z-index:3; top:50%; left:50%; display:grid; place-items:center; gap:2px; min-width:100px; padding:10px 13px; transform:translate(-50%,-50%); border:2px solid #f0d28c; border-radius:16px; color:#fff4d3; background:#34443e; box-shadow:0 7px 18px rgba(0,0,0,.48); font-size:14px; font-weight:800; }
+    .map-lock-badge span { font-size:34px; line-height:1; }
     .map-card-body { padding:22px 24px 24px; }
     .map-card h3 { margin:0; color:#4c351f; font-size:25px; }
     .map-card p { min-height:48px; color:#756451; line-height:1.7; }
     .map-button { min-width:175px; min-height:48px; }
+    .map-actions { display:flex; flex-wrap:wrap; gap:10px; }
+    .map-actions .summary-button { color:#fff9e9; background:#28644b; border-color:#b6d0a6; box-shadow:0 4px 0 #17412f; }
     .map-card.locked { opacity:.88; }
     .map-card.locked .map-card-body { background:#e8e5dd; }
     .map-card.locked h3,.map-card.locked p { color:#64635d; }
@@ -261,7 +274,7 @@
     .stage-item strong { display:grid; place-items:center; width:36px; height:36px; margin-bottom:2px; border-radius:50%; color:#5f5c54; background:#d2d0c8; }
     .stage-item.active strong { color:#fff8e9; background:#b97829; }
     .stage-item span { font-size:13px; line-height:1.5; }
-    .game-view { min-height:100vh; padding:18px clamp(14px,2.5vw,36px) 28px; color:#fff8e9; background:linear-gradient(100deg,rgba(12,42,33,.76),rgba(15,47,36,.64)),url("login-background.png") center/cover fixed; }
+    .game-view { min-height:100vh; padding:18px clamp(14px,2.5vw,36px) 28px; color:#fff8e9; background:linear-gradient(100deg,rgba(12,42,33,.76),rgba(15,47,36,.64)),url("login-background.jpg") center/cover fixed; }
     .game-content { width:min(1500px,100%); margin:0 auto; }
     .game-topbar { display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:14px; }
     .era-title { color:#ffe3a3; font-size:clamp(23px,3vw,34px); font-weight:900; text-shadow:0 3px 9px rgba(0,0,0,.45); }
@@ -275,11 +288,11 @@
     .game-layout { display:grid; grid-template-columns:205px minmax(0,1fr) 235px; gap:12px; align-items:stretch; }
     .guide-panel,.evidence-panel { color:var(--ink); border:2px solid #e4cc9a; border-radius:20px; background:rgba(255,248,233,.97); box-shadow:0 12px 30px rgba(12,31,25,.3); }
     .guide-panel { padding:18px 15px; display:flex; flex-direction:column; align-items:center; text-align:center; }
-    .guide-avatar { width:132px; height:176px; display:block; margin:2px auto 12px; border:3px solid #e4bd68; border-radius:18px; background:#d8c18d url("guide-explorer.gif") center / 115% auto no-repeat; box-shadow:0 6px 14px rgba(80,52,22,.18); }
+    .guide-avatar { width:132px; height:176px; display:block; margin:2px auto 12px; border:3px solid #e4bd68; border-radius:18px; background:#d8c18d url("guide-explorer-small.gif") center / 115% auto no-repeat; box-shadow:0 6px 14px rgba(80,52,22,.18); }
     .guide-panel h2 { margin:0; font-size:20px; color:#51381f; }
     .guide-panel p { margin:8px 0 16px; padding:12px; border:1px solid #e2d0ad; border-radius:14px; color:#655541; background:#f7efdf; box-shadow:0 3px 9px rgba(80,52,22,.08); font-size:14px; line-height:1.65; }
     .talk-button { margin-top:auto; min-height:44px; border:1px solid #d3a851; border-radius:12px; padding:8px 12px; color:#fff9e9; background:linear-gradient(#bd782d,#98551e); font:inherit; font-weight:800; cursor:pointer; }
-    .scene-stage { position:relative; height:clamp(440px,calc(100vh - 240px),650px); min-height:0; overflow:hidden; border:3px solid #e4c77f; border-radius:22px; background:#426044 url("old-stone-scene.png") center/cover no-repeat; box-shadow:0 16px 35px rgba(12,31,25,.38); }
+    .scene-stage { position:relative; height:clamp(440px,calc(100vh - 240px),650px); min-height:0; overflow:hidden; border:3px solid #e4c77f; border-radius:22px; background:#426044 url("old-stone-scene.jpg") center/cover no-repeat; box-shadow:0 16px 35px rgba(12,31,25,.38); }
     .scene-video { position:absolute; inset:0; z-index:0; width:100%; height:100%; object-fit:cover; object-position:center; pointer-events:none; }
     .scene-video.video-failed { display:none; }
     .scene-stage::after { content:"ภาพจำลองเพื่อการเรียนรู้จากหลักฐานทางโบราณคดี"; position:absolute; right:12px; bottom:9px; z-index:3; padding:5px 9px; border-radius:8px; color:#fff7e5; background:rgba(20,40,28,.76); font-size:11px; }
@@ -323,7 +336,7 @@
     .evidence-entry small { display:block; margin-top:4px; font-size:12px; }
     .evidence-entry.unfound { color:#898477; border-style:dashed; background:#eeece5; cursor:default; }
     .evidence-entry.unfound strong { color:#77736b; }
-    .evidence-thumb,.evidence-large-thumb { display:block; border:1px solid #d5bd87; border-radius:10px; background-color:#e5d6ae; background-image:url("old-stone-scene.png"); background-repeat:no-repeat; }
+    .evidence-thumb,.evidence-large-thumb { display:block; border:1px solid #d5bd87; border-radius:10px; background-color:#e5d6ae; background-image:url("old-stone-scene.jpg"); background-repeat:no-repeat; }
     .evidence-thumb { width:54px; height:52px; background-size:430% auto; }
     .thumb-shelter { background-position:4% 7%; }
     .thumb-chopper { background-position:18% 97%; }
@@ -380,6 +393,20 @@
     .dialog-close { position:absolute; top:10px; right:12px; width:38px; height:38px; border:0; border-radius:50%; color:#654a2a; background:#efe1c4; font-size:23px; cursor:pointer; }
     .game-dialog h2 { margin:0 42px 12px 0; color:#51381f; font-size:25px; }
     .game-dialog p { color:#62543f; line-height:1.7; }
+    .play-guide-dialog { width:min(760px,calc(100% - 20px)); max-height:92vh; padding:18px; background:#fff7e9; }
+    .play-guide-dialog .dialog-close { position:sticky; top:0; z-index:2; float:right; }
+    .play-guide-dialog h2 { padding:8px 4px 0; }
+    .play-guide-dialog img { display:block; width:100%; height:auto; border:1px solid #ddc38a; border-radius:14px; }
+    .credits-dialog { width:min(560px,calc(100% - 24px)); max-height:86vh; padding:0; overflow:hidden; border-color:#d7b366; color:#fff6de; background:#173d34; }
+    .credits-dialog .dialog-close { z-index:2; }
+    .credits-viewport { position:relative; height:min(72vh,570px); overflow:hidden; background:linear-gradient(180deg,rgba(13,43,36,.98),rgba(28,70,50,.96)),url("login-background.jpg") center/cover; }
+    .credits-roll { position:absolute; top:0; left:0; width:100%; padding:12px 35px 55px; text-align:center; }
+    .credits-roll h2 { margin:0 0 12px; color:#ffe0a0; font-size:34px; letter-spacing:.08em; }
+    .credits-roll .credits-game { margin:0 0 34px; color:#fff2cf; font-size:23px; font-weight:800; }
+    .credit-entry { margin:0 0 30px; }
+    .credit-entry strong { display:block; margin-bottom:6px; color:#eac780; font-size:15px; letter-spacing:.12em; text-transform:uppercase; }
+    .credit-entry span { display:block; color:#fff8e6; font-size:24px; font-weight:800; }
+    .credits-end { margin:44px 0 0; color:#ffe0a0; font-size:23px; font-weight:800; }
     .teacher-answer-form { display:grid; gap:12px; }
     .teacher-answer-question { padding:12px 14px; border:1px solid #e1d0ad; border-radius:12px; background:#f7f1e4; }
     .teacher-answer-form label { display:grid; gap:7px; color:#51381f; font-weight:800; }
@@ -393,14 +420,16 @@
     .answer-option { width:100%; padding:12px 15px; border:1.5px solid #d4c19c; border-radius:12px; color:#4a3a27; background:white; text-align:left; font:inherit; cursor:pointer; }
     .answer-option:hover:not(:disabled) { border-color:#9c6f2f; background:#fff5dc; }
     .answer-option:disabled { cursor:default; }
+    .answer-option.incorrect { border-color:#b9816f; color:#7b5248; background:#f5e9e3; }
+    .answer-option.correct-answer { border-color:#73a36c; color:#27532e; background:#e8f3e3; }
     .answer-feedback { min-height:30px; font-weight:700; }
     .next-question { display:none; margin-top:12px; }
     .next-question.show { display:inline-flex; }
     .guide-dialog-text { font-size:18px; }
     .guide-chat-header { display:grid; grid-template-columns:112px minmax(0,1fr); gap:15px; align-items:center; margin:0 32px 12px 0; }
-    .guide-chat-portrait { width:112px; height:150px; border:3px solid #e4bd68; border-radius:16px; background:#d8c18d url("login-background.png") left bottom / 280% auto no-repeat; box-shadow:0 6px 14px rgba(80,52,22,.18); }
-    .guide-chat-portrait.is-answering { background-image:url("guide-presenting.gif"); background-position:center; background-size:115% auto; }
-    .guide-chat-portrait.is-thinking { background-image:url("guide-thinking.gif"); background-position:center; background-size:115% auto; }
+    .guide-chat-portrait { width:112px; height:150px; border:3px solid #e4bd68; border-radius:16px; background:#d8c18d url("login-background.jpg") left bottom / 280% auto no-repeat; box-shadow:0 6px 14px rgba(80,52,22,.18); }
+    .guide-chat-portrait.is-answering { background-image:url("guide-presenting-small.gif"); background-position:center; background-size:115% auto; }
+    .guide-chat-portrait.is-thinking { background-image:url("guide-thinking-small.gif"); background-position:center; background-size:115% auto; }
     .guide-chat-header h2 { margin-bottom:10px; }
     .guide-chat-header .evidence-meta { margin:0; }
     .chat-log { display:grid; gap:10px; max-height:260px; overflow:auto; margin:12px 0; padding:12px; border:1px solid #e1d0ad; border-radius:13px; background:#f7f1e4; }
@@ -413,6 +442,8 @@
     .review-button { margin:12px 8px 0 0; }
     .notice-toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); z-index:10; max-width:calc(100% - 30px); padding:13px 18px; border-radius:12px; color:#fff8e9; background:#173c34; box-shadow:0 8px 24px rgba(0,0,0,.3); }
     @media (max-width: 900px) {
+      .student-topbar { flex-direction:column; align-items:stretch; }
+      .student-tools { justify-content:flex-start; }
       .prehistory-summary-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
       .teacher-question-card { grid-template-columns:1fr; }
       .teacher-questions-top { align-items:flex-start; }
@@ -457,7 +488,7 @@
       .guide-chat-portrait { width:84px; height:112px; }
       .guide-chat-header h2 { font-size:20px; }
     }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; } .credits-viewport { overflow-y:auto; } .credits-roll { position:static; } }
   </style>
 </head>
 <body>
@@ -549,13 +580,17 @@
 
       <section class="inside-view hidden" id="student-view" aria-label="หน้าเลือกแผนที่นักเรียน">
         <div class="view-content">
-          <header class="view-topbar">
+          <header class="view-topbar student-topbar">
             <div>
               <div class="view-logo">นักสืบกาลเวลา</div>
               <h1 class="view-heading">เลือกแผนที่ผจญภัย</h1>
               <p class="view-subheading" id="student-greeting">พร้อมออกเดินทางหรือยัง?</p>
             </div>
-            <button class="light-button logout-button" type="button">ออกจากระบบ</button>
+            <div class="student-tools">
+              <button class="light-button student-tool-button" id="open-play-guide" type="button">คู่มือการเล่น</button>
+              <button class="light-button student-tool-button" id="open-credits" type="button">เครดิต</button>
+              <button class="light-button logout-button" type="button">ออกจากระบบ</button>
+            </div>
           </header>
           <div class="maps-grid">
             <article class="map-card">
@@ -563,11 +598,17 @@
               <div class="map-card-body">
                 <h3>สมัยก่อนประวัติศาสตร์</h3>
                 <p>เปิดแผนที่แล้ว ออกสำรวจห้าด่านจากยุคหินเก่าถึงยุคเหล็ก</p>
-                <button class="map-button" id="open-prehistory" type="button">ดูด่านในแผนที่</button>
+                <div class="map-actions">
+                  <button class="map-button" id="open-prehistory" type="button">ดูด่านในแผนที่</button>
+                  <button class="map-button summary-button hidden" id="open-prehistory-summary" type="button">ดูสรุป 5 ยุค</button>
+                </div>
               </div>
             </article>
             <article class="map-card history locked" id="history-map-card" aria-disabled="true">
-              <div class="map-art" aria-hidden="true"><span class="map-ribbon">แผนที่ 2</span></div>
+              <div class="map-art" aria-hidden="true">
+                <span class="map-ribbon">แผนที่ 2</span>
+                <span class="map-lock-cover"><span class="map-lock-chain"></span><span class="map-lock-chain cross"></span><span class="map-lock-badge"><span>🔒</span>ยังไม่เปิด</span></span>
+              </div>
               <div class="map-card-body">
                 <h3>สมัยประวัติศาสตร์</h3>
                 <p>แผนที่นี้ยังล็อกอยู่ เรียนจบสมัยก่อนประวัติศาสตร์ก่อน แล้วกลับมาเปิดแผนที่นี้ภายหลัง</p>
@@ -584,7 +625,7 @@
             <h2 class="section-title">สรุปก่อนเข้าสมัยประวัติศาสตร์</h2>
             <p class="prehistory-summary-intro">ลองทบทวนว่าเครื่องมือและวิถีชีวิตของผู้คนเปลี่ยนไปอย่างไรตลอด 5 ยุคที่เราเพิ่งสำรวจ</p>
             <figure class="prehistory-summary-figure">
-              <img src="prehistory-summary.png" alt="ภาพจำลองจากซ้ายไปขวา: ผู้คนกะเทาะหิน หาอาหารจากธรรมชาติ ใช้หินขัดและภาชนะ ทำเครื่องมือสำริด แล้วทำเครื่องมือเหล็ก">
+              <img src="prehistory-summary.jpg" alt="ภาพจำลองจากซ้ายไปขวา: ผู้คนกะเทาะหิน หาอาหารจากธรรมชาติ ใช้หินขัดและภาชนะ ทำเครื่องมือสำริด แล้วทำเครื่องมือเหล็ก">
               <figcaption>ภาพประกอบจำลองเพื่อช่วยจำ ไม่ใช่ภาพเหตุการณ์จริง และแต่ละชุมชนอาจเปลี่ยนแปลงไม่พร้อมกัน</figcaption>
             </figure>
             <ol class="prehistory-summary-list" aria-label="ห้ายุคก่อนประวัติศาสตร์ตามลำดับ">
@@ -610,7 +651,7 @@
               <div class="era-subtitle" id="era-subtitle">สำรวจฉาก แล้วค้นหาหลักฐานจากอดีต</div>
             </div>
             <div class="progress-box" aria-label="ความคืบหน้ากิจกรรม">
-              <span class="progress-label" id="activity-progress-label">กิจกรรม 0/5</span>
+              <span class="progress-label" id="activity-progress-label">ตอบถูก 0/5</span>
               <div class="progress-circles" id="activity-dots" aria-hidden="true">
                 <span class="progress-dot"></span><span class="progress-dot"></span><span class="progress-dot"></span><span class="progress-dot"></span><span class="progress-dot"></span>
               </div>
@@ -682,12 +723,42 @@
     <button class="action-button next-question" id="next-question" type="button">ข้อต่อไป</button>
     <button class="light-button review-button" id="review-evidence" type="button">กลับไปเรียนรู้จากฉากและหลักฐาน</button>
   </dialog>
+  <dialog class="game-dialog" id="activity-result-dialog" aria-labelledby="activity-result-title">
+    <button class="dialog-close" type="button" aria-label="ปิดผลกิจกรรม">×</button>
+    <h2 id="activity-result-title">ผลกิจกรรม</h2>
+    <p id="activity-result-message" role="status"></p>
+    <button class="action-button" id="close-activity-result" type="button">กลับไปที่ฉาก</button>
+  </dialog>
   <dialog class="game-dialog" id="evidence-required-dialog">
     <button class="dialog-close" type="button" aria-label="ปิด">×</button>
     <h2>ยังรวบรวมหลักฐานไม่ครบ</h2>
     <p id="evidence-required-message">ก่อนเริ่มกิจกรรม ลองค้นหาหลักฐานให้ครบทั้ง 3 ชิ้น แล้วกลับมาทำกิจกรรมกันนะ</p>
     <p class="evidence-meta">ดูรายการหลักฐานที่พบได้ในสมุดด้านขวา แล้วกลับไปสำรวจฉากต่อได้เลย</p>
     <button class="action-button" id="return-to-scene" type="button">กลับไปสำรวจต่อ</button>
+  </dialog>
+  <dialog class="game-dialog play-guide-dialog" id="play-guide-dialog" aria-labelledby="play-guide-title">
+    <button class="dialog-close" type="button" aria-label="ปิดคู่มือ">×</button>
+    <h2 id="play-guide-title">คู่มือการเล่น</h2>
+    <img src="play-guide.jpg" alt="โปสเตอร์คู่มือการเล่น: เข้าสู่ระบบ เลือกด่าน ค้นหาหลักฐานและถามไกด์ ตอบกิจกรรม แล้วไปด่านถัดไป">
+  </dialog>
+  <dialog class="game-dialog credits-dialog" id="credits-dialog" aria-label="เครดิตผู้สร้างเกม">
+    <button class="dialog-close" type="button" aria-label="ปิดเครดิต">×</button>
+    <div class="credits-viewport" id="credits-viewport">
+      <div class="credits-roll" id="credits-roll">
+        <h2>CREDITS</h2>
+        <p class="credits-game">นักสืบกาลเวลา</p>
+        <div class="credit-entry"><strong>Creative Direction</strong><span>ศุภภร โสมปาน</span></div>
+        <div class="credit-entry"><strong>Game Design</strong><span>ศุภภร โสมปาน</span></div>
+        <div class="credit-entry"><strong>Historical Content</strong><span>ศุภภร โสมปาน</span></div>
+        <div class="credit-entry"><strong>Graphics &amp; Illustration</strong><span>ศุภภร โสมปาน</span></div>
+        <div class="credit-entry"><strong>Animation &amp; Video</strong><span>ศุภภร โสมปาน</span></div>
+        <div class="credit-entry"><strong>Sound Design</strong><span>ศุภภร โสมปาน</span></div>
+        <div class="credit-entry"><strong>UI/UX Design</strong><span>ศุภภร โสมปาน</span></div>
+        <div class="credit-entry"><strong>Coding &amp; Development</strong><span>ศุภภร โสมปาน</span></div>
+        <div class="credit-entry"><strong>Testing &amp; Quality Assurance</strong><span>ศุภภร โสมปาน</span></div>
+        <p class="credits-end">Thank you for playing!</p>
+      </div>
+    </div>
   </dialog>
   <dialog class="game-dialog" id="guide-dialog">
     <button class="dialog-close" type="button" aria-label="ปิด">×</button>
@@ -775,6 +846,14 @@
     let foundEvidence = new Set();
     let activityCount = 0;
     let currentQuestion = null;
+    let currentAnswerIndex = -1;
+    let roundAnswered = 0;
+    let roundCorrect = 0;
+    let firstAttemptMade = false;
+    let questionResolved = false;
+    let pendingQuestionIndex = -1;
+    let reviewRequired = false;
+    let questionBag = [];
 
     const evidenceData = {
       shelter: {
@@ -947,11 +1026,11 @@ const ironQuestions=makeQuestions([
 ]);
 
 const stages = {
- oldstone:{id:'oldstone',video:'old-stone-scene.mp4',title:'ยุคหินเก่า',image:'old-stone-scene.png',evidenceData,questionPool,sourceUrl:'https://www.finearts.go.th/fad4/view/45282-',subtitle:'สังเกตเครื่องมือหินกะเทาะและร่องรอยจากอดีต',caveat:'ฉากนี้เป็นภาพจำลองจากหลักฐานหลายแหล่ง ไม่ใช่ภาพหรือแผนที่ของแหล่งโบราณคดีแห่งใดแห่งหนึ่ง',targets:[{key:'shelter',css:'hotspot-shelter',type:'evidence'},{key:'chopper',css:'hotspot-chopper',type:'evidence'},{key:'flake',css:'hotspot-flakes',type:'evidence'},{css:'decoy-girl',type:'decoy',label:'เด็กผู้หญิงในฉาก'},{css:'decoy-deer',type:'decoy',label:'กวางในฉาก'},{css:'decoy-ground-deer',type:'decoy',label:'กวางที่นอนอยู่บนพื้นในฉาก'},{css:'decoy-standing-person',type:'decoy',label:'ผู้ชายที่ยืนหันหลังในฉาก'}],lifeLayers:['living-person-old','living-deer-old'],intro:'ลองสังเกตสิ่งของในฉากก่อนนะ ถ้ายังไม่แน่ใจ กดคุยกับฉันเพื่อขอคำใบ้ได้',greeting:'สวัสดี! ลองสังเกตเพิงผาและก้อนหินที่มีรอยกะเทาะนะ ถ้าอยากได้คำใบ้ถามฉันได้',guideQuestions:[['มีคำใบ้อะไรบ้าง','ขอคำใบ้'],['เครื่องมือหินใช้ทำอะไร','เครื่องมือหินใช้ทำอะไร'],['ยุคหินเก่าคืออะไร','ยุคหินเก่า']]},
- middlestone:{id:'middlestone',video:'middle-stone-scene.mp4',title:'ยุคหินกลาง',image:'middle-stone-scene.png',evidenceData:middleStoneEvidenceData,questionPool:middleStoneQuestionPool,sourceUrl:'https://www.finearts.go.th/fad4/view/45282-',subtitle:'สังเกตการเลือกหินและเทคนิคกะเทาะที่ละเอียดขึ้น',caveat:'ภาพนี้เป็นฉากจำลองเพื่อการเรียนรู้ ไม่ใช่ภาพจำลองแหล่งโบราณคดีเฉพาะแห่ง',targets:[{key:'core',css:'middle-core',type:'evidence'},{key:'scraper',css:'middle-scraper',type:'evidence'},{key:'middleflake',css:'middle-flake',type:'evidence'},{css:'middle-decoy-gatherer',type:'decoy',label:'คนกำลังเก็บผลไม้'},{css:'middle-decoy-toolmaker',type:'decoy',label:'คนกำลังทำเครื่องมือ'},{css:'middle-decoy-stream',type:'decoy',label:'คนที่อยู่ริมลำธาร'}],lifeLayers:['living-person-middle','living-person-middle-two'],intro:'มองหาหินที่ถูกกะเทาะเป็นรูปทรง และเศษหินรอบ ๆ นะ ถ้าต้องการคำใบ้ถามฉันได้',greeting:'สวัสดี! ฉากนี้เป็นยุคหินกลาง ลองสังเกตเครื่องมือหินที่ถูกกะเทาะและสะเก็ดหินรอบ ๆ นะ',guideQuestions:[['มีคำใบ้อะไรบ้าง','ขอคำใบ้'],['เครื่องมือหัวบิเนียนคืออะไร','เครื่องมือหัวบิเนียน'],['ยุคหินกลางต่างอย่างไร','ยุคหินกลางต่างอย่างไร']]},
- neolithic:{id:'neolithic',video:'neolithic-scene.mp4',title:'ยุคหินใหม่',image:'neolithic-scene.png',evidenceData:neolithicEvidence,questionPool:neolithicQuestions,sourceUrl:'https://finearts.go.th/storage/contents/2023/06/file/7jzLHhzb8cRR94Q9L9c03o58exlNqMqebUkiRJVy.pdf',subtitle:'สังเกตเครื่องมือหินขัดและสิ่งของในชุมชน',caveat:'ฉากนี้เป็นภาพประกอบเพื่อการเรียนรู้ ไม่ใช่การจำลองแหล่งโบราณคดีแห่งใดโดยเฉพาะ',targets:[{key:'polishedAxe',css:'neo-axe',type:'evidence'},{key:'pottery',css:'neo-pot',type:'evidence'},{key:'farmingArea',css:'neo-crop',type:'evidence'},{css:'neo-decoy',type:'decoy',label:'คนกำลังทำงานในฉาก'}],lifeLayers:['living-neolithic'],intro:'ลองมองหาขวานหินขัด ภาชนะ และแท่นหินในฉากนะ ถ้ายังไม่แน่ใจถามคำใบ้ฉันได้',greeting:'สวัสดี! ลองสังเกตเครื่องมือหินขัดกับภาชนะในชุมชนนี้นะ',guideQuestions:[['มีคำใบ้อะไรบ้าง','ขอคำใบ้'],['ขวานหินขัดต่างจากหินกะเทาะไหม','ขวานหินขัด'],['คนใช้ภาชนะทำอะไร','ภาชนะดินเผา']]},
- bronze:{id:'bronze',video:'bronze-scene.mp4',title:'ยุคสำริด',image:'bronze-scene.png',evidenceData:bronzeEvidence,questionPool:bronzeQuestions,sourceUrl:'https://www.finearts.go.th/fad4/view/45282-',subtitle:'ตามรอยการหล่อและการใช้เครื่องมือสำริด',caveat:'ภาพนี้เป็นฉากจำลองเพื่อการเรียนรู้ ไม่ใช่ภาพของแหล่งโบราณคดีเฉพาะแห่ง',targets:[{key:'castingMould',css:'bronze-mold',type:'evidence'},{key:'bronzeAxe',css:'bronze-axe',type:'evidence'},{key:'bronzeBangle',css:'bronze-bangle',type:'evidence'},{css:'bronze-decoy',type:'decoy',label:'ช่างกำลังทำงาน'}],lifeLayers:['living-bronze'],intro:'ลองหาแม่พิมพ์หรือเบ้าหลอม ขวานสำริด และกำไลนะ ถ้าติดขัดถามคำใบ้ฉันได้',greeting:'สวัสดี! ฉากนี้มีร่องรอยการทำงานกับโลหะ ลองมองหาเครื่องมือและเครื่องประดับสำริดนะ',guideQuestions:[['มีคำใบ้อะไรบ้าง','ขอคำใบ้'],['สำริดทำจากอะไร','สำริดคืออะไร'],['หลักฐานการหล่อมีอะไร','การหล่อสำริด']]},
- iron:{id:'iron',video:'iron-scene.mp4',title:'ยุคเหล็ก',image:'iron-scene.png',evidenceData:ironEvidence,questionPool:ironQuestions,sourceUrl:'https://www.finearts.go.th/fad4/view/45282-',subtitle:'สังเกตหลักฐานการถลุงและเครื่องมือเหล็ก',caveat:'ภาพนี้เป็นฉากจำลองเพื่อการเรียนรู้ ไม่ใช่ภาพของแหล่งโบราณคดีเฉพาะแห่ง',targets:[{key:'ironAxe',css:'iron-axe',type:'evidence'},{key:'spearhead',css:'iron-spear',type:'evidence'},{key:'ironBracelet',css:'iron-bloom',type:'evidence'},{css:'iron-decoy',type:'decoy',label:'คนที่กำลังสังเกตเตาหลอม'}],lifeLayers:['living-iron'],intro:'ลองหาขวานเหล็ก ใบหอก และเตาถลุงเหล็กในฉาก ถ้าต้องการคำใบ้ถามฉันได้',greeting:'สวัสดี! ฉากนี้ชวนตามรอยการใช้เหล็ก ลองสังเกตเครื่องมือกับเครื่องประดับนะ',guideQuestions:[['มีคำใบ้อะไรบ้าง','ขอคำใบ้'],['เหล็กถูกนำมาทำอะไร','เครื่องมือเหล็ก'],['ใบหอกเป็นหลักฐานอะไร','ใบหอกเหล็ก']]}
+ oldstone:{id:'oldstone',video:'old-stone-scene.mp4',title:'ยุคหินเก่า',image:'old-stone-scene.jpg',evidenceData,questionPool,sourceUrl:'https://www.finearts.go.th/fad4/view/45282-',subtitle:'สังเกตเครื่องมือหินกะเทาะและร่องรอยจากอดีต',caveat:'ฉากนี้เป็นภาพจำลองจากหลักฐานหลายแหล่ง ไม่ใช่ภาพหรือแผนที่ของแหล่งโบราณคดีแห่งใดแห่งหนึ่ง',targets:[{key:'shelter',css:'hotspot-shelter',type:'evidence'},{key:'chopper',css:'hotspot-chopper',type:'evidence'},{key:'flake',css:'hotspot-flakes',type:'evidence'},{css:'decoy-girl',type:'decoy',label:'เด็กผู้หญิงในฉาก'},{css:'decoy-deer',type:'decoy',label:'กวางในฉาก'},{css:'decoy-ground-deer',type:'decoy',label:'กวางที่นอนอยู่บนพื้นในฉาก'},{css:'decoy-standing-person',type:'decoy',label:'ผู้ชายที่ยืนหันหลังในฉาก'}],lifeLayers:['living-person-old','living-deer-old'],intro:'ลองสังเกตสิ่งของในฉากก่อนนะ ถ้ายังไม่แน่ใจ กดคุยกับฉันเพื่อขอคำใบ้ได้',greeting:'สวัสดี! ลองสังเกตเพิงผาและก้อนหินที่มีรอยกะเทาะนะ ถ้าอยากได้คำใบ้ถามฉันได้',guideQuestions:[['มีคำใบ้อะไรบ้าง','ขอคำใบ้'],['เครื่องมือหินใช้ทำอะไร','เครื่องมือหินใช้ทำอะไร'],['ยุคหินเก่าคืออะไร','ยุคหินเก่า']]},
+ middlestone:{id:'middlestone',video:'middle-stone-scene.mp4',title:'ยุคหินกลาง',image:'middle-stone-scene.jpg',evidenceData:middleStoneEvidenceData,questionPool:middleStoneQuestionPool,sourceUrl:'https://www.finearts.go.th/fad4/view/45282-',subtitle:'สังเกตการเลือกหินและเทคนิคกะเทาะที่ละเอียดขึ้น',caveat:'ภาพนี้เป็นฉากจำลองเพื่อการเรียนรู้ ไม่ใช่ภาพจำลองแหล่งโบราณคดีเฉพาะแห่ง',targets:[{key:'core',css:'middle-core',type:'evidence'},{key:'scraper',css:'middle-scraper',type:'evidence'},{key:'middleflake',css:'middle-flake',type:'evidence'},{css:'middle-decoy-gatherer',type:'decoy',label:'คนกำลังเก็บผลไม้'},{css:'middle-decoy-toolmaker',type:'decoy',label:'คนกำลังทำเครื่องมือ'},{css:'middle-decoy-stream',type:'decoy',label:'คนที่อยู่ริมลำธาร'}],lifeLayers:['living-person-middle','living-person-middle-two'],intro:'มองหาหินที่ถูกกะเทาะเป็นรูปทรง และเศษหินรอบ ๆ นะ ถ้าต้องการคำใบ้ถามฉันได้',greeting:'สวัสดี! ฉากนี้เป็นยุคหินกลาง ลองสังเกตเครื่องมือหินที่ถูกกะเทาะและสะเก็ดหินรอบ ๆ นะ',guideQuestions:[['มีคำใบ้อะไรบ้าง','ขอคำใบ้'],['เครื่องมือหัวบิเนียนคืออะไร','เครื่องมือหัวบิเนียน'],['ยุคหินกลางต่างอย่างไร','ยุคหินกลางต่างอย่างไร']]},
+ neolithic:{id:'neolithic',video:'neolithic-scene.mp4',title:'ยุคหินใหม่',image:'neolithic-scene.jpg',evidenceData:neolithicEvidence,questionPool:neolithicQuestions,sourceUrl:'https://finearts.go.th/storage/contents/2023/06/file/7jzLHhzb8cRR94Q9L9c03o58exlNqMqebUkiRJVy.pdf',subtitle:'สังเกตเครื่องมือหินขัดและสิ่งของในชุมชน',caveat:'ฉากนี้เป็นภาพประกอบเพื่อการเรียนรู้ ไม่ใช่การจำลองแหล่งโบราณคดีแห่งใดโดยเฉพาะ',targets:[{key:'polishedAxe',css:'neo-axe',type:'evidence'},{key:'pottery',css:'neo-pot',type:'evidence'},{key:'farmingArea',css:'neo-crop',type:'evidence'},{css:'neo-decoy',type:'decoy',label:'คนกำลังทำงานในฉาก'}],lifeLayers:['living-neolithic'],intro:'ลองมองหาขวานหินขัด ภาชนะ และแท่นหินในฉากนะ ถ้ายังไม่แน่ใจถามคำใบ้ฉันได้',greeting:'สวัสดี! ลองสังเกตเครื่องมือหินขัดกับภาชนะในชุมชนนี้นะ',guideQuestions:[['มีคำใบ้อะไรบ้าง','ขอคำใบ้'],['ขวานหินขัดต่างจากหินกะเทาะไหม','ขวานหินขัด'],['คนใช้ภาชนะทำอะไร','ภาชนะดินเผา']]},
+ bronze:{id:'bronze',video:'bronze-scene.mp4',title:'ยุคสำริด',image:'bronze-scene.jpg',evidenceData:bronzeEvidence,questionPool:bronzeQuestions,sourceUrl:'https://www.finearts.go.th/fad4/view/45282-',subtitle:'ตามรอยการหล่อและการใช้เครื่องมือสำริด',caveat:'ภาพนี้เป็นฉากจำลองเพื่อการเรียนรู้ ไม่ใช่ภาพของแหล่งโบราณคดีเฉพาะแห่ง',targets:[{key:'castingMould',css:'bronze-mold',type:'evidence'},{key:'bronzeAxe',css:'bronze-axe',type:'evidence'},{key:'bronzeBangle',css:'bronze-bangle',type:'evidence'},{css:'bronze-decoy',type:'decoy',label:'ช่างกำลังทำงาน'}],lifeLayers:['living-bronze'],intro:'ลองหาแม่พิมพ์หรือเบ้าหลอม ขวานสำริด และกำไลนะ ถ้าติดขัดถามคำใบ้ฉันได้',greeting:'สวัสดี! ฉากนี้มีร่องรอยการทำงานกับโลหะ ลองมองหาเครื่องมือและเครื่องประดับสำริดนะ',guideQuestions:[['มีคำใบ้อะไรบ้าง','ขอคำใบ้'],['สำริดทำจากอะไร','สำริดคืออะไร'],['หลักฐานการหล่อมีอะไร','การหล่อสำริด']]},
+ iron:{id:'iron',video:'iron-scene.mp4',title:'ยุคเหล็ก',image:'iron-scene.jpg',evidenceData:ironEvidence,questionPool:ironQuestions,sourceUrl:'https://www.finearts.go.th/fad4/view/45282-',subtitle:'สังเกตหลักฐานการถลุงและเครื่องมือเหล็ก',caveat:'ภาพนี้เป็นฉากจำลองเพื่อการเรียนรู้ ไม่ใช่ภาพของแหล่งโบราณคดีเฉพาะแห่ง',targets:[{key:'ironAxe',css:'iron-axe',type:'evidence'},{key:'spearhead',css:'iron-spear',type:'evidence'},{key:'ironBracelet',css:'iron-bloom',type:'evidence'},{css:'iron-decoy',type:'decoy',label:'คนที่กำลังสังเกตเตาหลอม'}],lifeLayers:['living-iron'],intro:'ลองหาขวานเหล็ก ใบหอก และเตาถลุงเหล็กในฉาก ถ้าต้องการคำใบ้ถามฉันได้',greeting:'สวัสดี! ฉากนี้ชวนตามรอยการใช้เหล็ก ลองสังเกตเครื่องมือกับเครื่องประดับนะ',guideQuestions:[['มีคำใบ้อะไรบ้าง','ขอคำใบ้'],['เหล็กถูกนำมาทำอะไร','เครื่องมือเหล็ก'],['ใบหอกเป็นหลักฐานอะไร','ใบหอกเหล็ก']]}
 };
 
     let currentStageId = 'oldstone';
@@ -1013,14 +1092,15 @@ const stages = {
       const unlocked = isPrehistoryComplete();
       const card = document.getElementById('history-map-card');
       const button = document.getElementById('open-history');
+      document.getElementById('open-prehistory-summary').classList.toggle('hidden', !unlocked);
       card.classList.toggle('locked', !unlocked);
       card.setAttribute('aria-disabled', String(!unlocked));
       card.querySelector('.map-ribbon').textContent = unlocked ? 'แผนที่ 2 · เปิดแล้ว' : 'แผนที่ 2';
       card.querySelector('p').textContent = unlocked
-        ? 'ปลดล็อกแล้ว ทบทวน 5 ยุคก่อนก้าวสู่สมัยประวัติศาสตร์'
+        ? 'ปลดล็อกแล้ว · ด่านสมัยประวัติศาสตร์กำลังพัฒนา'
         : 'แผนที่นี้จะเปิดเมื่อผ่านครบทั้งห้าด่านสมัยก่อนประวัติศาสตร์';
       button.disabled = !unlocked;
-      button.textContent = unlocked ? 'ดูสรุป 5 ยุค' : 'ยังไม่เปิด';
+      button.textContent = unlocked ? 'เริ่มเล่น' : 'ยังไม่เปิด';
       return unlocked;
     }
 
@@ -1103,6 +1183,8 @@ const stages = {
       }
       evidenceDataForStage = activeStage.evidenceData;
       questionPoolForStage = activeStage.questionPool;
+      loadQuizRound();
+      reviewRequired = sessionStorage.getItem(`naksueb.review:${currentUser}:${stageId}`) === 'true';
       sessionStorage.setItem('naksueb.currentStage', stageId);
       document.getElementById('era-title').textContent = `ด่าน ${stageOrder.indexOf(stageId) + 1} · ${activeStage.title}`;
       document.getElementById('era-subtitle').textContent = activeStage.subtitle;
@@ -1623,6 +1705,25 @@ const stages = {
 
     function progressStorageKey(user = currentUser, stageId = currentStageId) { return `naksueb:${user}:${stageId}`; }
     function activeStageStorageKey(user) { return `naksueb:active-stage:${user}`; }
+    function quizRoundStorageKey(user = currentUser, stageId = currentStageId) { return `naksueb.quiz:${user}:${stageId}`; }
+    function saveQuizRound() {
+      sessionStorage.setItem(quizRoundStorageKey(), JSON.stringify({ answered:roundAnswered, correct:roundCorrect, bag:questionBag, pending:pendingQuestionIndex }));
+    }
+    function loadQuizRound() {
+      roundAnswered = 0;
+      roundCorrect = 0;
+      questionBag = [];
+      pendingQuestionIndex = -1;
+      firstAttemptMade = false;
+      questionResolved = false;
+      try {
+        const state = JSON.parse(sessionStorage.getItem(quizRoundStorageKey()) || '{}');
+        roundAnswered = Math.min(5, Math.max(0, Number(state.answered) || 0));
+        roundCorrect = Math.min(roundAnswered, Math.max(0, Number(state.correct) || 0));
+        questionBag = Array.isArray(state.bag) ? state.bag.filter((index) => Number.isInteger(index) && index >= 0 && index < questionPoolForStage.length) : [];
+        pendingQuestionIndex = Number.isInteger(state.pending) && state.pending >= 0 && state.pending < questionPoolForStage.length ? state.pending : -1;
+      } catch { sessionStorage.removeItem(quizRoundStorageKey()); }
+    }
 
     function readStudentProgress(user, stageId = currentStageId) {
       const key = progressStorageKey(user, stageId);
@@ -1742,6 +1843,12 @@ const stages = {
       foundEvidence = new Set(saved.foundEvidence);
       activityCount = saved.activityCount;
       stagePassed = saved.passed;
+      if ((roundAnswered > 0 || reviewRequired) && foundEvidence.size < Object.keys(evidenceDataForStage).length) {
+        sessionStorage.removeItem(quizRoundStorageKey());
+        sessionStorage.removeItem(`naksueb.review:${currentUser}:${currentStageId}`);
+        loadQuizRound();
+        reviewRequired = false;
+      }
       renderGameProgress();
     }
 
@@ -1758,7 +1865,7 @@ const stages = {
 
     function renderGameProgress() {
       document.getElementById('evidence-count').textContent = `${foundEvidence.size}/${Object.keys(evidenceDataForStage).length}`;
-      document.getElementById('activity-progress-label').textContent = `กิจกรรม ${activityCount}/5`;
+      document.getElementById('activity-progress-label').textContent = stagePassed ? 'ผ่านกิจกรรมแล้ว' : `ตอบถูก ${activityCount}/5`;
       document.querySelectorAll('#activity-dots .progress-dot').forEach((dot, index) => dot.classList.toggle('done', index < activityCount));
       const journal = document.getElementById('evidence-list');
       journal.replaceChildren();
@@ -1788,7 +1895,7 @@ const stages = {
       }
       document.querySelectorAll('.hotspot[data-evidence]').forEach((button) => button.classList.toggle('found', foundEvidence.has(button.dataset.evidence)));
       const startButton = document.getElementById('launch-activity');
-      if (activityCount >= 5) {
+      if (stagePassed) {
         startButton.textContent = 'เล่นกิจกรรมอีกครั้ง';
         startButton.disabled = false;
       } else {
@@ -1807,6 +1914,10 @@ const stages = {
     function openEvidence(key) {
       const item = evidenceDataForStage[key];
       if (!item) return;
+      if (reviewRequired) {
+        reviewRequired = false;
+        sessionStorage.removeItem(`naksueb.review:${currentUser}:${currentStageId}`);
+      }
       const isNewEvidence = !foundEvidence.has(key);
       foundEvidence.add(key);
       playClickSfx();
@@ -1823,7 +1934,45 @@ const stages = {
     }
 
     function chooseQuestion() {
-      return questionPoolForStage[Math.floor(Math.random() * questionPoolForStage.length)];
+      if (pendingQuestionIndex >= 0) return questionPoolForStage[pendingQuestionIndex];
+      if (!questionBag.length) {
+        questionBag = questionPoolForStage.map((_, index) => index);
+        for (let i = questionBag.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [questionBag[i], questionBag[j]] = [questionBag[j], questionBag[i]];
+        }
+      }
+      pendingQuestionIndex = questionBag.pop();
+      saveQuizRound();
+      return questionPoolForStage[pendingQuestionIndex];
+    }
+
+    function finishActivityRound() {
+      const score = roundCorrect;
+      const passedThisRound = score >= 3;
+      const hadPassedEarlier = stagePassed;
+      if (passedThisRound) {
+        stagePassed = true;
+        activityCount = 5;
+        reviewRequired = false;
+        sessionStorage.removeItem(`naksueb.review:${currentUser}:${currentStageId}`);
+      } else {
+        reviewRequired = true;
+        sessionStorage.setItem(`naksueb.review:${currentUser}:${currentStageId}`, 'true');
+      }
+      roundAnswered = 0;
+      roundCorrect = 0;
+      pendingQuestionIndex = -1;
+      questionBag = [];
+      sessionStorage.removeItem(quizRoundStorageKey());
+      saveOldStoneProgress();
+      renderGameProgress();
+      renderStageUnlocks();
+      document.getElementById('activity-result-title').textContent = passedThisRound ? 'ผ่านกิจกรรมแล้ว!' : hadPassedEarlier ? 'รอบนี้ยังไม่ถึงเกณฑ์' : 'ลองทบทวนอีกครั้งนะ';
+      document.getElementById('activity-result-message').textContent = passedThisRound
+        ? `ตอบถูกตั้งแต่ครั้งแรก ${score} จาก 5 ข้อ ผ่านเกณฑ์ 3 ข้อแล้ว ด่านถัดไปเปิดให้สำรวจได้เลย`
+        : `ตอบถูกตั้งแต่ครั้งแรก ${score} จาก 5 ข้อ ยังไม่ถึงเกณฑ์ 3 ข้อ ${hadPassedEarlier ? 'ด่านที่เคยผ่านยังเปิดอยู่ ' : ''}ลองเปิดสมุดหลักฐานหรือถามไกด์ แล้วกลับมาทำชุดใหม่ได้`;
+      document.getElementById('activity-result-dialog').showModal();
     }
 
     function openActivity() {
@@ -1832,23 +1981,39 @@ const stages = {
         document.getElementById('evidence-required-dialog').showModal();
         return;
       }
-      if (activityCount >= 5) {
+      if (reviewRequired) {
+        showNotice('ก่อนลองตอบอีกครั้ง ลองเปิดสมุดหลักฐานหรือถามไกด์เพื่อทบทวนเรื่องนี้ก่อนนะ');
+        return;
+      }
+      if (roundAnswered >= 5) {
+        finishActivityRound();
+        return;
+      }
+      if (!roundAnswered && pendingQuestionIndex < 0 && activityCount > 0 && !stagePassed) {
         activityCount = 0;
         saveOldStoneProgress();
         renderGameProgress();
       }
       currentQuestion = chooseQuestion();
-      document.getElementById('question-type').textContent = currentQuestion.type;
+      firstAttemptMade = false;
+      questionResolved = false;
+      document.getElementById('question-type').textContent = `${currentQuestion.type} · ข้อ ${roundAnswered + 1}/5`;
       document.getElementById('question-text').textContent = currentQuestion.text;
       document.getElementById('answer-feedback').textContent = '';
       document.getElementById('next-question').classList.remove('show');
       const answerList = document.getElementById('answer-list');
       answerList.replaceChildren();
-      currentQuestion.options.forEach((option, index) => {
+      const shuffledOptions = currentQuestion.options.map((option, index) => ({ option, correct:index === currentQuestion.answer }));
+      for (let i = shuffledOptions.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffledOptions[i], shuffledOptions[j]] = [shuffledOptions[j], shuffledOptions[i]];
+      }
+      currentAnswerIndex = shuffledOptions.findIndex((item) => item.correct);
+      shuffledOptions.forEach((item, index) => {
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'answer-option';
-        button.textContent = option;
+        button.textContent = item.option;
         button.addEventListener('click', () => answerQuestion(button, index));
         answerList.appendChild(button);
       });
@@ -1857,20 +2022,45 @@ const stages = {
 
     function answerQuestion(selected, index) {
       const feedback = document.getElementById('answer-feedback');
-      if (index !== currentQuestion.answer) {
-        feedback.textContent = `ยังไม่ใช่ ลองอีกครั้งนะ คำใบ้: ${currentQuestion.hint}`;
-        feedback.style.color = '#8a3d28';
-        return;
-      }
-      document.querySelectorAll('.answer-option').forEach((button) => { button.disabled = true; });
-      activityCount = Math.min(5, activityCount + 1);
-      if (activityCount >= 5) stagePassed = true;
-      saveOldStoneProgress();
-      renderGameProgress();
-      feedback.textContent = `ถูกต้อง! ${currentQuestion.explain}`;
-      feedback.style.color = '#3f6c3a';
+      if (selected.disabled || questionResolved || reviewRequired) return;
+      const correct = index === currentAnswerIndex;
+      const wasFirstAttempt = !firstAttemptMade;
       const nextButton = document.getElementById('next-question');
-      nextButton.textContent = activityCount >= 5 ? 'จบกิจกรรม' : 'ข้อต่อไป';
+      if (wasFirstAttempt) {
+        firstAttemptMade = true;
+        roundAnswered++;
+        pendingQuestionIndex = -1;
+        if (correct) {
+          roundCorrect++;
+          if (!stagePassed) {
+            activityCount = roundCorrect;
+            saveOldStoneProgress();
+            renderGameProgress();
+          }
+        }
+        saveQuizRound();
+      }
+      if (!correct) {
+        selected.disabled = true;
+        selected.classList.add('incorrect');
+      } else {
+        selected.classList.add('correct-answer');
+      }
+      if (wasFirstAttempt && !correct) {
+        document.querySelectorAll('.answer-option')[currentAnswerIndex].classList.add('correct-answer');
+        feedback.textContent = `ยังไม่ใช่ ข้อนี้ไม่ได้คะแนน คำตอบคือ “${currentQuestion.options[currentQuestion.answer]}” ${currentQuestion.explain} ลองแตะคำตอบที่ถูกอีกครั้งเพื่อทบทวน หรือกดข้อต่อไปได้`;
+        feedback.style.color = '#8a3d28';
+      } else {
+        questionResolved = true;
+        const correctButton = document.querySelectorAll('.answer-option')[currentAnswerIndex];
+        correctButton.classList.add('correct-answer');
+        document.querySelectorAll('.answer-option').forEach((button) => { button.disabled = true; });
+        feedback.textContent = correct
+          ? wasFirstAttempt ? `ถูกต้อง! ${currentQuestion.explain}` : `ถูกแล้ว! ${currentQuestion.explain} ข้อนี้ไม่คิดคะแนน เพราะคำตอบครั้งแรกยังไม่ถูก`
+          : `คำตอบที่ถูกคือ “${currentQuestion.options[currentQuestion.answer]}” ${currentQuestion.explain} ข้อนี้ไม่คิดคะแนน`;
+        feedback.style.color = correct && wasFirstAttempt ? '#3f6c3a' : '#8a3d28';
+      }
+      nextButton.textContent = roundAnswered >= 5 ? 'ดูผลกิจกรรม' : 'ข้อต่อไป';
       nextButton.classList.add('show');
     }
 
@@ -1967,6 +2157,10 @@ const stages = {
     async function sendGuideMessage(question) {
       const text = question.trim();
       if (!text) return;
+      if (reviewRequired) {
+        reviewRequired = false;
+        sessionStorage.removeItem(`naksueb.review:${currentUser}:${currentStageId}`);
+      }
       const replySequence = ++guideReplySequence;
       showGuidePortrait('idle');
       const log = document.getElementById('guide-chat-log');
@@ -2108,6 +2302,8 @@ const stages = {
       selectedStages.forEach((stageId) => {
         localStorage.setItem(progressStorageKey(studentId, stageId), JSON.stringify({ foundEvidence: [], activityCount: 0, passed: false }));
         sessionStorage.removeItem(progressStorageKey(studentId, stageId));
+        sessionStorage.removeItem(quizRoundStorageKey(studentId, stageId));
+        sessionStorage.removeItem(`naksueb.review:${studentId}:${stageId}`);
       });
       if (resetAll) localStorage.removeItem(activeStageStorageKey(studentId));
       renderTeacherStudents();
@@ -2158,11 +2354,14 @@ const stages = {
       document.getElementById('stage-board').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
 
-    document.getElementById('open-history').addEventListener('click', () => {
+    document.getElementById('open-prehistory-summary').addEventListener('click', () => {
       if (!renderHistoricalMapUnlock()) return;
       document.getElementById('stage-board').classList.remove('open');
       document.getElementById('history-board').classList.add('open');
       document.getElementById('history-board').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    document.getElementById('open-history').addEventListener('click', () => {
+      showNotice('ปลดล็อกแผนที่นี้แล้ว แต่ด่านสมัยประวัติศาสตร์กำลังพัฒนาอยู่ กลับมาเล่นได้เมื่อมีเนื้อหาใหม่');
     });
 
     document.getElementById('back-from-history').addEventListener('click', () => {
@@ -2234,19 +2433,29 @@ const stages = {
     document.querySelector('.scene-stage').addEventListener('click', (event) => {
       if (!event.target.closest('.hotspot')) showNotice('ยังไม่พบหลักฐานตรงนี้ ลองถามไกด์หรือสังเกตสิ่งของและร่องรอยในฉากอีกครั้ง');
     });
+    const creditsDialog = document.getElementById('credits-dialog');
+    let creditsAnimation = null;
+    document.getElementById('open-play-guide').addEventListener('click', () => document.getElementById('play-guide-dialog').showModal());
+    document.getElementById('open-credits').addEventListener('click', () => {
+      creditsDialog.showModal();
+      const viewport = document.getElementById('credits-viewport');
+      const roll = document.getElementById('credits-roll');
+      creditsAnimation?.cancel();
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const distance = viewport.clientHeight + roll.offsetHeight;
+      creditsAnimation = roll.animate(
+        [{ transform:`translateY(${viewport.clientHeight}px)` }, { transform:`translateY(-${roll.offsetHeight}px)` }],
+        { duration:Math.max(18000, distance * 25), iterations:Infinity, easing:'linear' }
+      );
+    });
+    creditsDialog.addEventListener('close', () => { creditsAnimation?.cancel(); creditsAnimation = null; });
     document.querySelectorAll('.dialog-close').forEach((button) => button.addEventListener('click', () => button.closest('dialog').close()));
     document.getElementById('next-question').addEventListener('click', () => {
-      const dialog = document.getElementById('activity-dialog');
-      if (activityCount >= 5) {
-        dialog.close();
-        renderStageUnlocks();
-        const nextStageId = stageOrder[stageOrder.indexOf(currentStageId) + 1];
-        showNotice(nextStageId ? `เก่งมาก! ผ่านด่าน${activeStage.title}แล้ว ปลดล็อก${stages[nextStageId].title}แล้ว` : 'ยอดเยี่ยม! ผ่านครบทั้งห้าด่านแล้ว ไปดูสรุปก่อนเข้าสมัยประวัติศาสตร์ได้เลย');
-      } else {
-        dialog.close();
-        openActivity();
-      }
+      document.getElementById('activity-dialog').close();
+      if (roundAnswered >= 5) finishActivityRound();
+      else openActivity();
     });
+    document.getElementById('close-activity-result').addEventListener('click', () => document.getElementById('activity-result-dialog').close());
     document.getElementById('review-evidence').addEventListener('click', () => {
       document.getElementById('activity-dialog').close();
       showNotice('กลับไปคุยกับไกด์หรือแตะสมุดหลักฐานเพื่อทบทวน แล้วค่อยลองใหม่');
